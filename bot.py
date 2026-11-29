@@ -1,4 +1,3 @@
-import os
 from telegram import Update, ReplyKeyboardMarkup
 from telegram.ext import (
     Application,
@@ -8,8 +7,10 @@ from telegram.ext import (
     filters,
 )
 
-TOKEN = os.getenv("TOKEN")
+# PASTE YOUR BOTFATHER TOKEN BELOW
+TOKEN = "9047080180:AAGLKtf3OFgHxJLOFg5r_OccYTv9oDUxUaw"
 
+# YOUR TELEGRAM ID
 ADMIN_ID = 7942749960
 
 
@@ -28,6 +29,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     await update.message.reply_text(
         "📱 Welcome to Anil Wholesaler\n\n"
+        "Best Mobile Wholesale Prices\n\n"
         "Choose an option:",
         reply_markup=reply_markup
     )
@@ -48,17 +50,17 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     elif text == "☎ Contact":
 
         await update.message.reply_text(
-            "📞 Anil Wholesaler\n\n"
-            "Mobile: 9951905250"
+            "📞 ANIL WHOLESALER\n\n"
+            "📱 Mobile: 9951905250"
         )
 
     elif text == "🛒 Place Order":
 
         await update.message.reply_text(
-            "📋 ORDER FORM\n\n"
+            "📋 ANIL WHOLESALER ORDER FORM\n\n"
             "Name:\n"
             "Shop Name:\n"
-            "Phone:\n"
+            "Mobile Number:\n"
             "Products:\n"
             "Address:"
         )
@@ -67,25 +69,35 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         await context.bot.send_message(
             chat_id=ADMIN_ID,
-            text=f"🔔 NEW ORDER\n\n{text}"
+            text=f"🔔 NEW ORDER RECEIVED\n\n{text}"
         )
 
         await update.message.reply_text(
-            "✅ Order received.\n\n"
-            "Contact: 9951905250"
+            "✅ Thank you!\n\n"
+            "Your order has been received.\n\n"
+            "📞 Contact: 9951905250"
         )
 
 
-app = Application.builder().token(TOKEN).build()
+def main():
 
-app.add_handler(CommandHandler("start", start))
-app.add_handler(
-    MessageHandler(
-        filters.TEXT & ~filters.COMMAND,
-        handle_message
+    application = Application.builder().token(TOKEN).build()
+
+    application.add_handler(
+        CommandHandler("start", start)
     )
-)
 
-print("Bot is running...")
+    application.add_handler(
+        MessageHandler(
+            filters.TEXT & ~filters.COMMAND,
+            handle_message
+        )
+    )
 
-app.run_polling()
+    print("Bot is running...")
+
+    application.run_polling()
+
+
+if __name__ == "__main__":
+    main()
